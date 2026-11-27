@@ -1,0 +1,302 @@
+/* Rendered Markdown prose typography (rem sizes, unitless line-height, ~68ch measure) */
+.markdown-prose {
+  max-inline-size: 68ch;
+  font-size: 0.96875rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.markdown-prose > :first-child {
+  margin-block-start: 0;
+}
+
+.markdown-prose h1,
+.markdown-prose h2,
+.markdown-prose h3,
+.markdown-prose h4,
+.markdown-prose h5,
+.markdown-prose h6 {
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  text-wrap: balance;
+  margin-block-start: 1.6em;
+  margin-block-end: 0.55em;
+}
+
+.markdown-prose h2 {
+  font-size: 1.375rem;
+  padding-block-end: 0.3rem;
+  border-block-end: 1px solid var(--border-default);
+}
+
+.markdown-prose h3 {
+  font-size: 1.15rem;
+}
+
+.markdown-prose h4 {
+  font-size: 1.025rem;
+}
+
+.markdown-prose h5,
+.markdown-prose h6 {
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.markdown-prose p {
+  margin-block: 0.85em;
+  text-wrap: pretty;
+}
+
+.markdown-prose ul,
+.markdown-prose ol {
+  margin-block: 0.85em;
+  padding-inline-start: 1.5rem;
+}
+
+.markdown-prose ul {
+  list-style-type: disc;
+}
+
+.markdown-prose ol {
+  list-style-type: decimal;
+}
+
+.markdown-prose li {
+  margin-block: 0.3em;
+}
+
+.markdown-prose li > ul,
+.markdown-prose li > ol {
+  margin-block: 0.25em;
+}
+
+.markdown-prose ul.contains-task-list {
+  list-style-type: none;
+  padding-inline-start: 0.25rem;
+}
+
+.markdown-prose li.task-list-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.markdown-prose li.task-list-item input[type="checkbox"] {
+  flex: 0 0 auto;
+  margin: 0;
+  transform: translateY(0.1em);
+}
+
+.markdown-prose blockquote {
+  margin-block: 1.1em;
+  margin-inline: 0;
+  padding-block: 0.5rem;
+  padding-inline: 1rem;
+  border-inline-start: 3px solid var(--color-accent);
+  background-color: var(--surface-subtle);
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.markdown-prose blockquote > :first-child {
+  margin-block-start: 0;
+}
+
+.markdown-prose blockquote > :last-child {
+  margin-block-end: 0;
+}
+
+.markdown-prose hr {
+  border: 0;
+  border-block-start: 1px solid var(--border-default);
+  margin-block: 1.75rem;
+}
+
+.markdown-prose code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: 0.35rem;
+  padding-block: 0.1em;
+  padding-inline: 0.35em;
+}
+
+.markdown-prose pre {
+  margin-block: 1.15em;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-default);
+  background-color: var(--surface-subtle);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.markdown-prose pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+.markdown-prose a.md-external-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.markdown-prose a.md-external-link:hover {
+  color: var(--color-accent-hover);
+}
+
+.markdown-prose .wikilink-btn {
+  display: inline;
+  padding-block: 0.05em;
+  padding-inline: 0.35em;
+  border-radius: 0.35rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+  transition: background-color 120ms ease;
+}
+
+.markdown-prose .wikilink-btn:hover {
+  background-color: var(--surface-hover);
+}
+
+.markdown-prose .wikilink-unresolved {
+  display: inline;
+  padding-block: 0.05em;
+  padding-inline: 0.35em;
+  border-radius: 0.35rem;
+  border: 1px dashed var(--border-default);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Responsive GFM tables with sticky headers and keyboard scrollability */
+.md-table-wrapper {
+  margin-block: 1.25em;
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(460px, 65vh);
+  border: 1px solid var(--border-default);
+  border-radius: 0.75rem;
+  background-color: var(--surface-panel);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.md-table-wrapper table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.md-table-wrapper thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+}
+
+.md-table-wrapper th {
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: start;
+  text-wrap: balance;
+  padding: 0.6rem 0.8rem;
+  border-block-end: 1px solid var(--border-default);
+}
+
+.md-table-wrapper td {
+  padding: 0.55rem 0.8rem;
+  border-block-end: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+
+.md-table-wrapper tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.md-table-wrapper tbody tr:hover td {
+  background-color: var(--surface-subtle);
+}
+
+/* Compact Markdown prose inside chat bubbles */
+.chat-prose {
+  font-size: 0.84375rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.chat-prose > :first-child {
+  margin-block-start: 0;
+}
+
+.chat-prose > :last-child {
+  margin-block-end: 0;
+}
+
+.chat-prose p {
+  margin-block: 0.45em;
+  text-wrap: pretty;
+}
+
+.chat-prose ul,
+.chat-prose ol {
+  margin-block: 0.45em;
+  padding-inline-start: 1.25rem;
+}
+
+.chat-prose ul {
+  list-style-type: disc;
+}
+
+.chat-prose ol {
+  list-style-type: decimal;
+}
+
+.chat-prose li {
+  margin-block: 0.2em;
+}
+
+.chat-prose code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background-color: var(--surface-panel);
+  border: 1px solid var(--border-default);
+  border-radius: 0.3rem;
+  padding-block: 0.05em;
+  padding-inline: 0.3em;
+}
+
+.chat-prose pre {
+  margin-block: 0.6em;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-default);
+  background-color: var(--surface-panel);
+  overflow-x: auto;
+}
+
+.chat-prose pre code {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
